@@ -478,7 +478,7 @@
       resBox.style.display = "none";
 
       try {
-        var resp = await fetch(SERVIDOR + "/predecir-imagen", {
+        var resp = await fetch(SERVIDOR + "/api/perros-gatos", {
           method: "POST",
           headers: HEADERS_NGROK,
           body: formData
@@ -486,9 +486,16 @@
         var data = await resp.json();
         if (!resp.ok) throw new Error(data.error || "Error al procesar la imagen");
 
+        var especie = data.etiqueta || data.prediccion || data.clase || "Resultado";
+        var confRaw = data.confianza !== undefined ? data.confianza : (data.probabilidad || 0);
+        var confNum = parseFloat(confRaw);
+        var confTexto = isNaN(confNum)
+          ? String(confRaw)
+          : (confNum <= 1 ? (confNum * 100).toFixed(2) : confNum.toFixed(2)) + "%";
+
         resBox.className = "result-box";
         resBox.style.display = "block";
-        resBox.innerHTML = "<strong>Resultado:</strong> " + data.prediccion + "<br><strong>Confianza:</strong> " + data.confianza + "%";
+        resBox.innerHTML = "<strong>Resultado:</strong> " + especie + "<br><strong>Confianza:</strong> " + confTexto;
       } catch (err) {
         resBox.className = "result-box error";
         resBox.style.display = "block";
@@ -519,7 +526,7 @@
       resBox.style.display = "none";
 
       try {
-        var resp = await fetch(SERVIDOR + "/predecir-adaptabilidad", {
+        var resp = await fetch(SERVIDOR + "/api/adaptabilidad", {
           method: "POST",
           headers: Object.assign({ "Content-Type": "application/json" }, HEADERS_NGROK),
           body: JSON.stringify(payload)
@@ -527,7 +534,7 @@
         var data = await resp.json();
         if (!resp.ok) throw new Error(data.error || "Error al predecir adaptabilidad");
 
-        ultimoNivelAdaptabilidad = data.nivel || data.prediccion || "Moderate";
+        ultimoNivelAdaptabilidad = data.nivel || data.prediccion || data.adaptabilidad || "Moderate";
         actualizarEtiquetaContexto();
 
         resBox.className = "result-box";
