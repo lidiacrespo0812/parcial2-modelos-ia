@@ -15,519 +15,326 @@
       --accent-2: #818cf8;
       --border: #334155;
       --ok: #34d399;
-      --err: #f87171;
+      --warn: #fbbf24;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: linear-gradient(135deg, var(--bg), #111827);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 60%);
       color: var(--text);
       min-height: 100vh;
+      padding: 24px 16px 48px;
     }
-
-    .app {
-      max-width: 880px;
+    .container {
+      max-width: 820px;
       margin: 0 auto;
-      padding: 28px 18px 48px;
     }
-
-    .encabezado {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    header {
+      text-align: center;
+      margin-bottom: 24px;
     }
-
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      padding: 5px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.85rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      line-height: 1.2;
-    }
-
-    .autor {
+    header p {
       margin: 0;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 0.95rem;
     }
-
-    .autor strong {
-      color: var(--text);
-    }
-
     .tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
       margin-bottom: 20px;
     }
-
     .tab-btn {
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 13px 12px;
       border-radius: 12px;
-      font-size: 16px;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s ease;
+      transition: all 0.2s ease;
     }
-
     .tab-btn:hover {
       border-color: var(--accent);
       color: var(--text);
     }
-
-    .tab-btn.activa {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #09111e;
-      border-color: transparent;
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.18));
+      border-color: var(--accent);
+      color: var(--text);
+      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.15);
     }
-
     .panel {
+      display: none;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 24px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
     }
-
-    h2 {
-      margin: 0 0 16px;
-      font-size: 21px;
+    .panel.active { display: block; }
+    .panel h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: var(--accent);
     }
-
-    .modos {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .modo-btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-soft);
+    .desc {
       color: var(--muted);
-      cursor: pointer;
-      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+      line-height: 1.5;
     }
-
-    .modo-btn.activa {
-      background: var(--accent);
-      color: #09111e;
-      border-color: transparent;
-    }
-
-    input[type="file"] {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      background: var(--card-soft);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      color: var(--text);
-    }
-
-    video {
-      width: 100%;
-      max-height: 320px;
-      border-radius: 12px;
-      background: #000;
-    }
-
-    .grid-form {
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
     }
-
-    .campo label {
-      display: block;
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 6px;
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    select, input[type="file"] {
       background: var(--card-soft);
       color: var(--text);
-      font-size: 14px;
-    }
-
-    .btn-accion {
-      margin-top: 18px;
-      padding: 12px 18px;
-      border: 0;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #09111e;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      margin-right: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
     }
-
-    .vista-previa {
-      display: block;
-      max-width: 100%;
-      max-height: 290px;
-      margin-top: 16px;
+    select:focus, input[type="file"]:focus {
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      margin-top: 18px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover { opacity: 0.93; }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      margin-top: 12px;
+      width: 100%;
+      padding: 11px;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background: rgba(56, 189, 248, 0.18);
+    }
+    .preview-box {
+      margin-top: 14px;
+      text-align: center;
+    }
+    .preview-box img {
+      max-width: 240px;
+      max-height: 240px;
       border-radius: 12px;
       border: 1px solid var(--border);
+      display: none;
+      margin: 0 auto;
     }
-
-    .resultado {
+    .result-box {
       margin-top: 18px;
       padding: 16px;
       border-radius: 12px;
       background: var(--card-soft);
       border-left: 4px solid var(--ok);
-      font-size: 17px;
-      line-height: 1.5;
-      white-space: pre-line;
+      display: none;
+      line-height: 1.55;
     }
-
-    .resultado.error {
-      border-left-color: var(--err);
-      color: var(--err);
+    .result-box.error {
+      border-left-color: #f87171;
     }
-
-    .nota {
-      font-size: 13px;
+    .question-card {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .question-card p {
+      margin: 0 0 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 400;
       color: var(--muted);
-      margin-top: 10px;
+      cursor: pointer;
     }
-
-    .oculto { display: none; }
+    .context-pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .rec-text {
+      white-space: pre-wrap;
+      margin-top: 10px;
+      color: var(--text);
+    }
+    details {
+      margin-top: 14px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+    pre {
+      white-space: pre-wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="encabezado">
-      <span class="badge">Sistemas Inteligentes Aplicados a la Educación</span>
-      <h1>Clasificador de Imágenes y Adaptabilidad Estudiantil</h1>
-      <p class="autor">Desarrollado por <strong>Lidia Crespo</strong> · Conectado a Flask + ngrok</p>
+  <div class="container">
+    <header>
+      <h1>Hub de Modelos de Inteligencia Artificial</h1>
+      <p>Proyecto Integrador · Lidia Crespo · Universidad Tecnológica de Panamá</p>
     </header>
 
     <div class="tabs">
-      <button id="boton-perros" class="tab-btn activa" onclick="mostrarPanel('perros')">🐶🐱 Perros y Gatos</button>
-      <button id="boton-estudiante" class="tab-btn" onclick="mostrarPanel('estudiante')">🎓 Adaptabilidad Estudiantil</button>
+      <button class="tab-btn active" onclick="cambiarTab('tab-pg', this)">1. Perros vs Gatos</button>
+      <button class="tab-btn" onclick="cambiarTab('tab-ad', this)">2. Adaptabilidad</button>
+      <button class="tab-btn" onclick="cambiarTab('tab-ap', this)">3. Cómo aprendo</button>
     </div>
 
-    <section id="panel-perros" class="panel">
-      <h2>Clasificador Visual: ¿Perro o Gato?</h2>
-
-      <div class="modos">
-        <button id="boton-subir" class="modo-btn activa" onclick="elegirModo('subir')">Subir imagen</button>
-        <button id="boton-camara" class="modo-btn" onclick="elegirModo('camara')">Usar cámara</button>
+    <section id="tab-pg" class="panel active">
+      <h2>Clasificador de Imágenes (CNN)</h2>
+      <p class="desc">Sube una fotografía de un perro o un gato para que la red neuronal convolucional identifique la especie y su porcentaje de confianza.</p>
+      <div class="field">
+        <label for="imagen-input">Selecciona una imagen (JPG, PNG, WEBP):</label>
+        <input type="file" id="imagen-input" accept="image/*" onchange="previsualizarImagen(event)">
       </div>
-
-      <div id="bloque-subir">
-        <input type="file" id="foto" accept="image/*" onchange="analizarFoto()">
+      <div class="preview-box">
+        <img id="preview-img" alt="Vista previa">
       </div>
-
-      <div id="bloque-camara" class="oculto">
-        <video id="video" autoplay playsinline muted></video>
-        <div>
-          <button class="btn-accion" onclick="encenderCamara()">Activar cámara</button>
-          <button class="btn-accion" onclick="tomarFoto()">Capturar y analizar</button>
-        </div>
-        <p class="nota">Funciona en conexiones seguras (HTTPS) o desde tu equipo local con permisos de cámara habilitados.</p>
-      </div>
-
-      <img id="vista-previa" class="vista-previa oculto" alt="Vista previa de la imagen">
-      <div id="resultado-perros" class="resultado oculto"></div>
+      <button class="btn-primary" id="btn-pg" onclick="clasificarImagen()">Analizar Imagen</button>
+      <div id="res-pg" class="result-box"></div>
     </section>
 
-    <section id="panel-estudiante" class="panel oculto">
-      <h2>Predicción de Adaptabilidad del Estudiante</h2>
-
-      <div class="grid-form">
-        <div class="campo">
-          <label>Género
-            <select id="Gender">
-              <option value="Boy">Niño / Hombre</option>
-              <option value="Girl">Niña / Mujer</option>
-            </select>
-          </label>
+    <section id="tab-ad" class="panel">
+      <h2>Predicción de Adaptabilidad Estudiantil</h2>
+      <p class="desc">Completa los datos sociodemográficos y tecnológicos del estudiante para estimar su nivel de adaptabilidad en educación virtual.</p>
+      <div class="grid-2">
+        <div class="field">
+          <label for="Gender">Género</label>
+          <select id="Gender">
+            <option value="Girl">Femenino (Girl)</option>
+            <option value="Boy">Masculino (Boy)</option>
+          </select>
         </div>
-
-        <div class="campo">
-          <label>Rango de edad
-            <select id="Age">
-              <option value="1-5">1 a 5 años</option>
-              <option value="6-10">6 a 10 años</option>
-              <option value="11-15">11 a 15 años</option>
-              <option value="16-20">16 a 20 años</option>
-              <option value="21-25">21 a 25 años</option>
-              <option value="26-30">26 a 30 años</option>
-            </select>
-          </label>
+        <div class="field">
+          <label for="Age">Rango de Edad</label>
+          <select id="Age">
+            <option value="1-5">1-5 años</option>
+            <option value="6-10">6-10 años</option>
+            <option value="11-15">11-15 años</option>
+            <option value="16-20" selected>16-20 años</option>
+            <option value="21-25">21-25 años</option>
+            <option value="26-30">26-30 años</option>
+          </select>
         </div>
-
-        <div class="campo">
-          <label>Nivel educativo
-            <select id="Education Level">
-              <option value="School">Escuela</option>
-              <option value="College">Colegio</option>
-              <option value="University">Universidad</option>
-            </select>
-          </label>
+        <div class="field">
+          <label for="Education Level">Nivel Educativo</label>
+          <select id="Education Level">
+            <option value="School">Escuela (School)</option>
+            <option value="College">Colegio / Preuniversitario (College)</option>
+            <option value="University" selected>Universidad (University)</option>
+          </select>
         </div>
-
-        <div class="campo">
-          <label>Tipo de institución
-            <select id="Institution Type">
-              <option value="Government">Pública</option>
-              <option value="Non Government">Privada</option>
-            </select>
-          </label>
+        <div class="field">
+          <label for="Institution Type">Tipo de Institución</label>
+          <select id="Institution Type">
+            <option value="Government">Pública (Government)</option>
+            <option value="Non Government">Privada (Non Government)</option>
+          </select>
         </div>
-
-        <div class="campo">
-          <label>Estudia informática
-            <select id="IT Student">
-              <option value="Yes">Sí</option>
-              <option value="No">No</option>
-            </select>
-          </label>
+        <div class="field">
+          <label for="IT Student">¿Estudiante de Tecnología / TI?</label>
+          <select id="IT Student">
+            <option value="Yes" selected>Sí (Yes)</option>
+            <option value="No">No (No)</option>
+          </select>
         </div>
-
-        <div class="campo">
-          <label>Vive en la ciudad
-            <select id="Location">
-              <option value="Yes">Sí</option>
-              <option value="No">No</option>
-            </select>
-          </label>
+        <div class="field">
+          <label for="Location">Ubicación</label>
+          <select id="Location">
+            <option value="Yes" selected>Urbana (Yes)</option>
+            <option value="No">Rural (No)</option>
+          </select>
         </div>
-
-        <div class="campo">
-          <label>Cortes de electricidad
-            <select id="Load-shedding">
-              <option value="Low">Pocos</option>
-              <option value="High">Muchos</option>
-            </select>
-          </label>
+        <div class="field">
+          <label for="Load-shedding">Cortes de Energía</label>
+          <select id="Load-shedding">
+            <option value="Low" selected>Bajos (Low)</option>
+            <option value="High">Altos (High)</option>
+          </select>
         </div>
-
-        <div class="campo">
-          <label>Situación económica
-            <select id="Financial Condition">
-              <option value="Poor">Baja</option>
-              <option value="Mid">Media</option>
-              <option value="Rich">Alta</option>
-            </select>
-          </label>
+        <div class="field">
+          <label for="Financial Condition">Condición Económica</label>
+          <select id="Financial Condition">
+            <option value="Poor">Baja (Poor)</option>
+            <option value="Mid" selected>Media (Mid)</option>
+            <option value="Rich">Alta (Rich)</option>
+          </select>
         </div>
-
-        <div class="campo">
-          <label>Tipo de internet
-            <select id="Internet Type">
-              <option value="Wifi">Wi-Fi</option>
-              <option value="Mobile Data">Datos móviles</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="campo">
-          <label>Tipo de red
-            <select id="Network Type">
-              <option value="2G">2G</option>
-              <option value="3G">3G</option>
-              <option value="4G">4G</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="campo">
-          <label>Horas de clase al día
-            <select id="Class Duration">
-              <option value="0">Ninguna</option>
-              <option value="1-3">1 a 3 horas</option>
-              <option value="3-6">3 a 6 horas</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="campo">
-          <label>Plataforma virtual (LMS) en la institución
-            <select id="Self Lms">
-              <option value="Yes">Sí</option>
-              <option value="No">No</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="campo">
-          <label>Dispositivo principal
-            <select id="Device">
-              <option value="Computer">Computadora</option>
-              <option value="Tab">Tableta</option>
-              <option value="Mobile">Celular</option>
-            </select>
-          </label>
-        </div>
-      </div>
-
-      <button class="btn-accion" onclick="evaluarEstudiante()">Evaluar adaptabilidad</button>
-      <div id="resultado-estudiante" class="resultado oculto"></div>
-    </section>
-  </div>
-
-  <script>
-    const SERVIDOR = "https://74b2-34-73-124-235.ngrok-free.app";
-    const ENCABEZADO_NGROK = { "ngrok-skip-browser-warning": "true" };
-
-    function mostrarPanel(nombre) {
-      document.getElementById("panel-perros").classList.add("oculto");
-      document.getElementById("panel-estudiante").classList.add("oculto");
-      document.getElementById("boton-perros").classList.remove("activa");
-      document.getElementById("boton-estudiante").classList.remove("activa");
-
-      document.getElementById("panel-" + nombre).classList.remove("oculto");
-      document.getElementById("boton-" + nombre).classList.add("activa");
-      apagarCamara();
-    }
-
-    function elegirModo(modo) {
-      document.getElementById("bloque-subir").classList.add("oculto");
-      document.getElementById("bloque-camara").classList.add("oculto");
-      document.getElementById("boton-subir").classList.remove("activa");
-      document.getElementById("boton-camara").classList.remove("activa");
-
-      document.getElementById("bloque-" + modo).classList.remove("oculto");
-      document.getElementById("boton-" + modo).classList.add("activa");
-
-      if (modo === "subir") apagarCamara();
-    }
-
-    function analizarFoto() {
-      const archivo = document.getElementById("foto").files[0];
-      if (!archivo) return;
-      enviarImagen(archivo);
-    }
-
-    let flujoCamara = null;
-
-    async function encenderCamara() {
-      const caja = document.getElementById("resultado-perros");
-      try {
-        flujoCamara = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-        document.getElementById("video").srcObject = flujoCamara;
-      } catch (error) {
-        caja.classList.remove("oculto");
-        caja.classList.add("error");
-        caja.textContent = "No se pudo abrir la cámara. Revisa los permisos o usa Subir imagen.";
-      }
-    }
-
-    function apagarCamara() {
-      if (flujoCamara) {
-        flujoCamara.getTracks().forEach(pista => pista.stop());
-        flujoCamara = null;
-      }
-      document.getElementById("video").srcObject = null;
-    }
-
-    function tomarFoto() {
-      const video = document.getElementById("video");
-      if (!flujoCamara) return;
-      const lienzo = document.createElement("canvas");
-      lienzo.width = video.videoWidth;
-      lienzo.height = video.videoHeight;
-      lienzo.getContext("2d").drawImage(video, 0, 0);
-      lienzo.toBlob(imagen => enviarImagen(imagen), "image/jpeg", 0.9);
-    }
-
-    async function enviarImagen(imagen) {
-      const caja = document.getElementById("resultado-perros");
-      const vistaPrevia = document.getElementById("vista-previa");
-
-      vistaPrevia.src = URL.createObjectURL(imagen);
-      vistaPrevia.classList.remove("oculto");
-      caja.classList.remove("oculto", "error");
-      caja.textContent = "Analizando imagen con el modelo...";
-
-      const paquete = new FormData();
-      paquete.append("imagen", imagen, "foto.jpg");
-
-      try {
-        const respuesta = await fetch(SERVIDOR + "/api/perros-gatos", {
-          method: "POST",
-          body: paquete,
-          headers: ENCABEZADO_NGROK
-        });
-        const datos = await respuesta.json();
-        const animal = datos.etiqueta === "perro" ? "🐶 Perro" : "🐱 Gato";
-        const porcentaje = (datos.confianza * 100).toFixed(1);
-        caja.textContent = `Predicción: ${animal} (${porcentaje}% de confianza)`;
-      } catch (error) {
-        caja.classList.add("error");
-        caja.textContent = "No se pudo conectar con el servidor. Verifica que Colab esté activo y el enlace de ngrok actualizado.";
-      }
-    }
-
-    const PREGUNTAS = [
-      "Gender", "Age", "Education Level", "Institution Type",
-      "IT Student", "Location", "Load-shedding", "Financial Condition",
-      "Internet Type", "Network Type", "Class Duration", "Self Lms", "Device"
-    ];
-
-    const NIVELES = { "High": "Alta", "Moderate": "Moderada", "Low": "Baja" };
-
-    async function evaluarEstudiante() {
-      const caja = document.getElementById("resultado-estudiante");
-      caja.classList.remove("oculto", "error");
-      caja.textContent = "Evaluando perfil del estudiante...";
-
-      const respuestas = {};
-      for (const pregunta of PREGUNTAS) {
-        respuestas[pregunta] = document.getElementById(pregunta).value;
-      }
-
-      try {
-        const respuesta = await fetch(SERVIDOR + "/api/adaptabilidad", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", ...ENCABEZADO_NGROK },
-          body: JSON.stringify(respuestas)
-        });
-        const datos = await respuesta.json();
-
-        let texto = `Nivel de adaptabilidad: ${NIVELES[datos.nivel]}`;
-        for (const p of datos.probabilidades) {
-          texto += `\n• ${NIVELES[p.nivel]}: ${(p.prob * 100).toFixed(1)}%`;
-        }
-        caja.textContent = texto;
-      } catch (error) {
-        caja.classList.add("error");
-        caja.textContent = "No se pudo conectar con el servidor. Verifica que Colab esté activo y el enlace de ngrok actualizado.";
-      }
-    }
-  </script>
-</body>
-</html>
+        <div class="field">
+          <label for="Internet Type">Tipo de Internet</label>
+          <select id="Internet Type">
+            <option value="Wifi" selected>Wifi
